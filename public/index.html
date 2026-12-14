@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Westlake Avenue Lyrics Studio — write, rewrite and refine original songs.">
+  <title>Westlake Avenue — Lyrics Studio</title>
+  <link rel="preconnect" href="https://challenges.cloudflare.com">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Westlake Avenue home">
+      <span class="brand-mark">WA<span>✳</span></span>
+      <span class="brand-copy"><strong>WESTLAKE AVENUE</strong><small>SONGWRITING DEPARTMENT</small></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span> STUDIO ONLINE <span class="top-divider">/</span> ORIGINAL WORK ONLY</div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span>01</span> THE CREATIVE WORKSPACE</div>
+      <h1>Make something<br><em>that means something.</em></h1>
+      <p class="hero-copy">A place to turn the noise in your head into something worth singing.</p>
+      <div class="hero-rule"><span></span><small>WRITE / REWRITE / REFINE</small><span></span></div>
+    </section>
+    <section class="studio-grid">
+      <aside class="control-panel panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">THE BRIEF</span><h2>Start with a feeling.</h2></div>
+          <span class="step-count">01 — 02</span>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="Studio mode">
+          <button class="mode-tab active" id="generateTab" role="tab" aria-selected="true">GENERATE</button>
+          <button class="mode-tab" id="refineTab" role="tab" aria-selected="false">REFINE</button>
+        </div>
+        <form id="generateForm" class="form-stack">
+          <label class="field">
+            <span>THEME <b>*</b></span>
+            <textarea id="theme" maxlength="200" rows="3" placeholder="What is this song really about?" required>Trying to reconnect after disappearing from everyone</textarea>
+            <small class="hint">The central idea, memory or conflict.</small>
+          </label>
+          <div class="field-row">
+            <label class="field"><span>GENRE</span>
+              <select id="genre">
+                <option>Emo revival / pop-punk</option><option>Post-hardcore</option><option>Alternative rock</option><option>Pop-punk</option><option>Indie rock</option><option>Metalcore</option><option>Acoustic emo</option><option>Pop</option><option>Tech house</option><option>Custom</option>
+              </select>
+            </label>
+            <label class="field"><span>MOOD</span>
+              <select id="mood">
+                <option>Introspective, urgent, cathartic</option><option>Melancholic but hopeful</option><option>Angry and defiant</option><option>Vulnerable and intimate</option><option>Nostalgic</option><option>Explosive and anthemic</option><option>Playful and self-aware</option><option>Dark and atmospheric</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>LANGUAGE</span>
+              <select id="language"><option>English</option><option>Malay</option><option>English / Malay</option><option>Japanese</option><option>Other</option></select>
+            </label>
+            <label class="field"><span>STRUCTURE</span>
+              <select id="structure">
+                <option>Verse-Chorus-Verse-Chorus-Bridge-Chorus</option>
+                <option>Verse 1-Pre-Chorus-Chorus-Verse 2-Chorus-Bridge-Final Chorus</option>
+                <option>Verse-Chorus-Verse-Chorus</option>
+                <option>Verse-Pre-Chorus-Chorus-Bridge-Final Chorus</option>
+                <option>Custom / follow the brief</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>KEYWORDS <small>OPTIONAL</small></span>
+            <input id="keywords" maxlength="300" placeholder="missed calls, hallway light, static">
+          </label>
+          <div class="captcha-wrap">
+            <div id="turnstile" class="cf-turnstile" aria-label="Human verification"></div>
+            <p id="captchaHelp" class="microcopy">Human verification protects the public studio from automated abuse.</p>
+          </div>
+          <button class="primary-btn" type="submit"><span>GENERATE LYRICS</span><b>↗</b></button>
+          <p class="microcopy">Original lyrics, structured sections, no imitation of existing songs.</p>
+        </form>
+        <form id="refineForm" class="form-stack hidden">
+          <label class="field"><span>YOUR LYRICS <b>*</b></span>
+            <textarea id="sourceLyrics" rows="10" maxlength="12000" placeholder="[Verse 1]&#10;Paste your existing lyrics here..." required></textarea>
+          </label>
+          <label class="field"><span>WHAT SHOULD CHANGE? <b>*</b></span>
+            <textarea id="instruction" rows="4" maxlength="1500" placeholder="Tighten the syllables, make the chorus hit harder, keep the second verse intact..." required></textarea>
+          </label>
+          <div class="captcha-wrap"><div id="turnstileRefine" class="cf-turnstile"></div><p class="microcopy">Complete human verification before refining.</p></div>
+          <button class="primary-btn" type="submit"><span>REFINE THIS SONG</span><b>↗</b></button>
+        </form>
+      </aside>
+      <section class="output-panel panel">
+        <div class="output-top">
+          <div><span class="eyebrow">THE SONG PAGE</span><h2 id="outputHeading">Your next favourite song<br>isn't written yet.</h2></div>
+          <div class="output-index">WA / <span>001</span></div>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-glyph"><span>✳</span><i></i></div>
+          <p>THE PAGE IS STILL BLANK.</p>
+          <small>Give the song a reason to exist.<br>Your first draft will land here.</small>
+        </div>
+        <div id="loadingState" class="loading-state hidden">
+          <div class="loader-ring"></div><p id="loadingText">Finding the first line...</p><small>Give it a moment. Don't force the feeling.</small>
+        </div>
+        <div id="errorState" class="error-state hidden" role="alert"></div>
+        <article id="songResult" class="song-result hidden">
+          <div class="song-title-row"><div><span class="eyebrow">WORK IN PROGRESS</span><h3 id="songTitle"></h3></div><span class="draft-tag">DRAFT 01</span></div>
+          <div id="sections" class="sections"></div>
+          <div id="songNotes" class="song-notes"></div>
+          <div class="result-actions">
+            <button id="copyBtn" class="secondary-btn">COPY LYRICS <span>▣</span></button>
+            <button id="downloadBtn" class="secondary-btn">EXPORT .TXT <span>↓</span></button>
+            <button id="sendToRefineBtn" class="secondary-btn">REFINE THIS <span>↗</span></button>
+          </div>
+        </article>
+        <footer class="output-footer"><span>WESTLAKE AVENUE / LYRIC LAB</span><span>MAKE IT HONEST.</span></footer>
+      </section>
+    </section>
+    <section class="bottom-note">
+      <span class="eyebrow">A NOTE FROM THE ROOM</span>
+      <p>Don't chase the perfect line. Chase the <em>honest</em> one.</p>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
