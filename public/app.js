@@ -99,7 +99,7 @@ $("generateForm").addEventListener("submit", async (event) => {
   try {
     const turnstileToken = getCaptchaToken("generate");
     setBusy(form, true); showView("loading");
-    const data = await apiRequest("/api/generate", { theme: $("theme").value, genre: $("genre").value, mood: $("mood").value, language: $("language").value, structure: $("structure").value, keywords: $("keywords").value, turnstileToken });
+    const data = await apiRequest("/api/generate", { theme: $("theme").value, genre: $("genre").value, mood: $("mood").value, language: $("language").value, structure: $("structure").value, keywords: $("keywords").value, styleCue: $("styleCue").value, turnstileToken });
     renderSong(data);
   } catch (error) { $("errorState").textContent = error.message; showView("error"); }
   finally { setBusy(form, false); resetCaptcha("generate"); }
