@@ -9,7 +9,7 @@ run_worker_first = ["/api/*"]
 
 [vars]
 OPENAI_MODEL = "gpt-4o-mini"
-TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGutbCrvKjKs-n8Y"
 
 [[ratelimits]]
 name = "API_RATE_LIMITER"
