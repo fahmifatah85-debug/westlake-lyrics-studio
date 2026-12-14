@@ -21,6 +21,7 @@ function validateGenerate(body) {
     mood: { max: 50, fallback: "uplifting" },
     language: { max: 30, fallback: "English" },
     keywords: { max: 300, fallback: "" },
+    styleCue: { max: 500, fallback: "" },
     structure: { max: 200, fallback: "Verse-Chorus-Verse-Chorus-Bridge-Chorus" }
   };
   const value = {};
