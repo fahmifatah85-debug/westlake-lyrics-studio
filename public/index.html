@@ -68,10 +68,23 @@
               </select>
             </label>
           </div>
+          <div class="field">
+            <label for="styleTemplate"><span>STYLE CUE TEMPLATE <small>OPTIONAL</small></span></label>
+            <select id="styleTemplate">
+              <option value="">Choose a starting template...</option>
+              <option value="melodic-emo">Melodic Emo</option>
+              <option value="pop-punk">Modern Pop-punk</option>
+              <option value="easycore">Easycore</option>
+              <option value="alternative">Atmospheric Alternative Rock</option>
+              <option value="post-hardcore">Melodic Post-hardcore</option>
+              <option value="custom">Custom / Start from scratch</option>
+            </select>
+            <small class="hint">Choose a template, then edit every detail below.</small>
+          </div>
           <label class="field">
-            <span>STYLE CUE <small>OPTIONAL</small></span>
-            <textarea id="styleCue" maxlength="500" rows="3" placeholder="150 BPM, F minor, Drop D guitars, melodic emo-pop-punk, dynamic post-hardcore drums, single lead vocal..."></textarea>
-            <small class="hint">Sound, tempo, key, tuning, vocal delivery, instrumentation or arrangement direction.</small>
+            <span>EDIT YOUR STYLE CUE <small>OPTIONAL</small></span>
+            <textarea id="styleCue" maxlength="700" rows="5" placeholder="Tempo: [BPM]&#10;Key: [Key]&#10;Tuning: [Guitar tuning]&#10;Guitars: [Tone, riffs and chord approach]&#10;Rhythm: [Bass and drum feel]&#10;Vocals: [Delivery and range]&#10;Arrangement: [Dynamics and section changes]"></textarea>
+            <small class="hint">This is a working template, not a locked preset. Change, remove or add anything.</small>
           </label>
           <label class="field">
             <span>KEYWORDS <small>OPTIONAL</small></span>
