@@ -34,6 +34,9 @@ function validateGenerate(body) {
     if (clean.length > rule.max) return { error: `${key} must be no more than ${rule.max} characters.` };
     value[key] = clean;
   }
+  const allowedGenres = new Set(["Emo", "Easycore", "Pop-punk", "Alternative rock", "Post-hardcore"]);
+  if (!allowedGenres.has(value.genre)) return { error: "Choose one of the available Westlake Avenue genres." };
+  value.language = "English";
   return { value };
 }
 function validateRefine(body) {
