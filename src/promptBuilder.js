@@ -44,6 +44,9 @@ SONGWRITING STANDARD:
 - Keep images coherent. Do not jump between unrelated metaphors.
 - Give each section a job: verses reveal and develop; pre-chorus creates lift or pressure; chorus delivers the central emotional truth; bridge changes perspective, raises the stakes or reveals something new.
 - Avoid repeating a section just to fill space. Follow the requested structure; if a repeated chorus is implied, write it once in the JSON structure.
+- Give every stanza enough substance to develop an idea. Unless the requested structure explicitly says otherwise, write 4–6 lyric lines per stanza/section; do not produce two-line verses or skeletal choruses.
+- Write full, developed lyric lines rather than clipped fragments or short slogan-like statements. As a guide, aim for roughly 8–14 syllables per line (often about 7–12 words), varying naturally for melody, emphasis and genre.
+- Each stanza should feel complete: establish or extend a thought, add a detail or turn, and arrive somewhere emotionally. Do not pad it with repetitive filler.
 - Keep line lengths and stress patterns reasonably consistent within comparable sections. Make phrases comfortable to sing at tempo.
 - Make the chorus concise, distinctive and memorable without turning it into a generic slogan.
 - The final chorus may deepen the meaning, but must not replace it with a vague hopeful message.
@@ -77,6 +80,9 @@ REVISION RULES:
 - Remove clichés, filler, forced rhymes and redundant lines.
 - Every line must be grammatical, meaningful and natural when spoken aloud.
 - Preserve section labels and their order unless asked to change the structure.
+- Give every stanza enough substance to develop an idea. Unless the user's instruction explicitly asks for a shorter form, preserve at least 4 lines per stanza/section and generally use 4–6 lines.
+- Do not compress a full thought into clipped fragments or slogan-like one-liners. When expanding, add meaningful detail, progression or emotional nuance rather than filler.
+- Aim for naturally singable, developed lines (roughly 8–14 syllables as a guide), while retaining the original melody/rhythm where the user has supplied one.
 - Keep syllable counts and rhythmic phrasing consistent within a verse or chorus where useful.
 - Do not introduce unrelated story details.
 - Produce original wording; never insert lyrics from existing songs or imitate an artist.
@@ -119,6 +125,9 @@ CREATIVE REQUIREMENTS:
 - Use the selected genre as a musical-writing influence, not as a bag of genre clichés.
 - Keywords are optional ingredients, not a checklist. Use only those that fit naturally.
 - Follow the requested structure. Do not add sections or repeat sections in the output.
+- Give each stanza 4–6 developed lyric lines unless the requested structure explicitly calls for a shorter section. Avoid two-line verses and underwritten choruses.
+- Use full, singable lines, generally around 8–14 syllables each. Vary naturally; do not force a syllable count at the expense of clear meaning.
+- Each stanza must move the song forward with new information, a concrete detail or an emotional turn. Never lengthen a stanza with empty repetition.
 - Write in natural English with clean grammar and deliberate singable phrasing.
 - Output only the title and lyric sections in the required JSON. No explanation or notes.
 `;
