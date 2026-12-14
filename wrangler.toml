@@ -1,0 +1,23 @@
+name = "westlake-lyrics-studio"
+main = "src/index.js"
+compatibility_date = "2026-12-13"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+OPENAI_MODEL = "gpt-4o-mini"
+TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+
+[[ratelimits]]
+name = "API_RATE_LIMITER"
+namespace_id = "7319042"
+
+[ratelimits.simple]
+limit = 6
+period = 60
+
+[secrets]
+required = ["OPENAI_API_KEY", "TURNSTILE_SECRET"]
