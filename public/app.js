@@ -7,6 +7,15 @@ let refineWidgetId = null;
 let currentSong = null;
 let toastTimer;
 
+const STYLE_TEMPLATES = {
+  "melodic-emo": "Tempo: [BPM, mid-fast with a dynamic push]\nKey: [Key]\nTuning: [Standard / Drop D]\nGuitars: Bright, ringing chords; melodic lead motifs; restrained, picked or palm-muted verses opening into wide choruses.\nRhythm: Driving bass that follows and answers the guitar; live drums with energetic transitions and fills.\nVocals: One expressive lead vocal; intimate conversational verses, rising pre-chorus and an open, emotionally direct chorus.\nArrangement: Build gradually; create contrast between restrained verses and a cathartic final chorus.",
+  "pop-punk": "Tempo: [BPM, energetic and forward-moving]\nKey: [Key]\nTuning: [Standard / Drop D]\nGuitars: Tight palm-muted verse riffs, bright power chords and memorable melodic hooks.\nRhythm: Punchy bass locked to kick; fast, tight drums with driving snare and fills into choruses.\nVocals: One melodic lead vocal; conversational verses and a big, immediate singalong chorus.\nArrangement: Keep momentum high; use short transitions, dynamic lifts and a strong final chorus.",
+  "easycore": "Tempo: [BPM, fast and high-energy]\nKey: [Key]\nTuning: [Drop C / Drop D / specify]\nGuitars: Heavy low-tuned chugs and breakdown accents balanced with bright melodic power-chord hooks.\nRhythm: Aggressive kick patterns, punchy snare, active bass and clear half-time breakdown options.\nVocals: One lead vocal moving between melodic urgency and forceful delivery; keep the main hook clear and tuneful.\nArrangement: Alternate heavy rhythmic sections with bright melodic releases; make transitions hit hard.",
+  "alternative": "Tempo: [BPM, specify feel]\nKey: [Key]\nTuning: [Tuning]\nGuitars: Atmospheric textures, distinctive motifs, open voicings and controlled distortion.\nRhythm: Spacious bass movement and expressive live drums; let groove and dynamics breathe.\nVocals: One intimate, expressive lead vocal with restrained verses and a wider, more intense chorus.\nArrangement: Prioritise atmosphere and tension; use space, gradual builds and purposeful dynamic changes.",
+  "post-hardcore": "Tempo: [BPM, specify feel]\nKey: [Key]\nTuning: [Drop D / Drop C / specify]\nGuitars: Interlocking melodic lines, syncopated riffs, heavy accents and expansive chord sections.\nRhythm: Dynamic bass and drums with shifting intensity, syncopation and optional half-time passages.\nVocals: One lead vocal with vulnerable melodic phrasing and controlled intensity; keep the vocal identity consistent.\nArrangement: Build tension through contrast, rhythmic changes and powerful releases; give the bridge a distinct emotional and musical turn.",
+  "custom": "Tempo: [BPM]\nKey: [Key]\nTuning: [Tuning]\nGuitars: [Tone, riffs and chord approach]\nRhythm: [Bass and drum feel]\nVocals: [Delivery and range]\nArrangement: [Dynamics and section changes]"
+};
+
 function showToast(message) {
   const toast = $("toast");
   toast.textContent = message;
@@ -91,6 +100,10 @@ async function loadConfig() {
     setTimeout(() => clearInterval(waitForTurnstile), 10000);
   } catch { $("captchaHelp").textContent = "Could not connect to the studio configuration."; }
 }
+$("styleTemplate").addEventListener("change", (event) => {
+  const template = STYLE_TEMPLATES[event.target.value];
+  if (template !== undefined) $("styleCue").value = template;
+});
 $("generateTab").addEventListener("click", () => switchMode("generate"));
 $("refineTab").addEventListener("click", () => switchMode("refine"));
 $("generateForm").addEventListener("submit", async (event) => {
