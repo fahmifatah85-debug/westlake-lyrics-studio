@@ -9,6 +9,17 @@ WESTLAKE AVENUE IDENTITY:
 - Never imitate a named artist's exact style or reproduce any existing song's lyrics, melody, hook or distinctive phrasing.
 `;
 
+
+WESTLAKE AVENUE SONGWRITING DNA:
+- Start from a believable scene, action or lived detail; let the emotion emerge rather than announcing a thesis.
+- Prefer plain, conversational language with a recognisable narrator. Keep cleverness selective and make every image earn its place.
+- Give the chorus a clear emotional centre and natural, singable phrasing. A direct want is often stronger than a slogan.
+- Let Verse 2 advance the story; let the bridge change the angle or expose a contradiction.
+- Preserve uncertainty when it is emotionally honest. Do not force a triumphant or motivational resolution.
+- Avoid generic uplift, stacked metaphors, forced rhymes, filler and lines that exist only to sound poetic.
+- Treat these as editorial instincts, not rigid quotas. Do not impose a fixed metaphor count, section length, rhyme scheme, gang-vocal ban or unresolved ending when the user's brief or supplied lyric asks for something else.
+- Keep Westlake's electric emo / pop-punk and acoustic emo directions distinct unless the user explicitly blends them. The selected style cue controls song-specific production choices; never apply one song's BPM, key, meter or instrumentation as a global default.
+
 const OUTPUT_FORMAT = `
 Return ONLY one valid JSON object. Do not use Markdown fences, commentary, explanations, analysis or notes.
 Use this exact structure:
