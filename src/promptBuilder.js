@@ -138,7 +138,7 @@ ${WESTLAKE_SOUND_PROFILE}
 ${OUTPUT_FORMAT}
 `;
 
-export function buildLyricsPrompt({ theme, genre, mood, structure, language, keywords = "" }) {
+export function buildLyricsPrompt({ theme, genre, mood, structure, language, keywords = "", styleCue = "" }) {
   const user = `
 Write a complete original Westlake Avenue song from this brief. Use the theme as the subject, but find a fresh and emotionally credible angle rather than paraphrasing it.
 
@@ -150,6 +150,9 @@ ${genre}
 
 MOOD:
 ${mood}
+
+STYLE CUE / SOUND DIRECTION:
+${styleCue.trim() || "None supplied. Use the selected genre and mood; do not invent specific production settings."}
 
 LANGUAGE:
 English
@@ -166,6 +169,10 @@ CREATIVE REQUIREMENTS:
 - Develop the idea across the song; do not restate the same feeling in every section.
 - Give the chorus one strong, original central thought and memorable phrasing.
 - Use the selected genre as a musical-writing influence, not as a bag of genre clichés.
+- Treat the optional style cue as the user's musical direction for tempo, key, tuning, guitar tone, groove, vocal delivery, instrumentation and arrangement. Apply the details that are supplied; do not invent missing technical settings.
+- Keep the style cue distinct from the genre and mood. It guides the sound and phrasing, while the theme drives the story and lyrics.
+- Respect constraints such as one lead vocal. Do not split the lyric into multiple vocal parts unless explicitly requested.
+- Use artist or song references only as broad, non-imitative descriptors; never copy distinctive lyrics, melodies or exact stylistic signatures.
 - Keywords are optional ingredients, not a checklist. Use only those that fit naturally.
 - Follow the requested structure. Do not add sections or repeat sections in the output.
 - Let stanza length serve musical function: verses generally 6–8 lines when the story needs room; choruses 4–6; pre-choruses 2–4; bridges 3–6. Adapt to the melody and story rather than treating these as quotas.
