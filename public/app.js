@@ -8,13 +8,8 @@ let currentSong = null;
 let toastTimer;
 
 const STYLE_TEMPLATES = {
-  "melodic-emo": "Tempo: [BPM, mid-fast with a dynamic push]\nKey: [Key]\nTuning: [Standard / Drop D]\nGuitars: Bright, ringing chords; melodic lead motifs; restrained, picked or palm-muted verses opening into wide choruses.\nRhythm: Driving bass that follows and answers the guitar; live drums with energetic transitions and fills.\nVocals: One expressive lead vocal; intimate conversational verses, rising pre-chorus and an open, emotionally direct chorus.\nArrangement: Build gradually; create contrast between restrained verses and a cathartic final chorus.",
-  "acoustic-emo": "Tempo: 78 BPM\nKey: D minor\nMeter: 6/4 cathartic chorus with unresolved suspension\nGuitars: Fingerpicked acoustic intro opening into dotted-eighth strumming.\nRhythm: Swinging acoustic cajon; sparse verses building into a full chorus.\nVocals: Breathy male tenor in half-spoken talk-sing; strained fry harmonies and soft chorus harmony pads; whisper-to-push dynamics.\nProduction: Close-mic live-room recording, light tape texture, spacious vocal reverb and natural decay.",
-  "pop-punk": "Tempo: [BPM, energetic and forward-moving]\nKey: [Key]\nTuning: [Standard / Drop D]\nGuitars: Tight palm-muted verse riffs, bright power chords and memorable melodic hooks.\nRhythm: Punchy bass locked to kick; fast, tight drums with driving snare and fills into choruses.\nVocals: One melodic lead vocal; conversational verses and a big, immediate singalong chorus.\nArrangement: Keep momentum high; use short transitions, dynamic lifts and a strong final chorus.",
-  "easycore": "Tempo: [BPM, fast and high-energy]\nKey: [Key]\nTuning: [Drop C / Drop D / specify]\nGuitars: Heavy low-tuned chugs and breakdown accents balanced with bright melodic power-chord hooks.\nRhythm: Aggressive kick patterns, punchy snare, active bass and clear half-time breakdown options.\nVocals: One lead vocal moving between melodic urgency and forceful delivery; keep the main hook clear and tuneful.\nArrangement: Alternate heavy rhythmic sections with bright melodic releases; make transitions hit hard.",
-  "alternative": "Tempo: [BPM, specify feel]\nKey: [Key]\nTuning: [Tuning]\nGuitars: Atmospheric textures, distinctive motifs, open voicings and controlled distortion.\nRhythm: Spacious bass movement and expressive live drums; let groove and dynamics breathe.\nVocals: One intimate, expressive lead vocal with restrained verses and a wider, more intense chorus.\nArrangement: Prioritise atmosphere and tension; use space, gradual builds and purposeful dynamic changes.",
-  "post-hardcore": "Tempo: [BPM, specify feel]\nKey: [Key]\nTuning: [Drop D / Drop C / specify]\nGuitars: Interlocking melodic lines, syncopated riffs, heavy accents and expansive chord sections.\nRhythm: Dynamic bass and drums with shifting intensity, syncopation and optional half-time passages.\nVocals: One lead vocal with vulnerable melodic phrasing and controlled intensity; keep the vocal identity consistent.\nArrangement: Build tension through contrast, rhythmic changes and powerful releases; give the bridge a distinct emotional and musical turn.",
-  "custom": "Tempo: [BPM]\nKey: [Key]\nTuning: [Tuning]\nGuitars: [Tone, riffs and chord approach]\nRhythm: [Bass and drum feel]\nVocals: [Delivery and range]\nArrangement: [Dynamics and section changes]"
+  "westlake-emo": "Melodic emo with a guitar-driven alternative / post-hardcore edge. One expressive lead vocal by default; conversational, emotionally honest verses that build into urgent, melodic choruses. Use dynamic contrast, purposeful guitar movement and a cathartic release. Keep tempo, key, tuning and instrumentation open unless specified.",
+  "white-noise-acoustic-emo": "Stripped-back acoustic emo with post-hardcore emotional intensity. Sparse acoustic guitar playing simplified dotted-eighth-note strumming over acoustic cajon maintaining a steady sixteenth-note swing. Urgent, percussive acoustic strumming, minimal percussion and organic rhythmic interplay. Vocal dynamics shifting from whispered intimacy to raw, strained mid-range lead vocals. Tense emotional build towards a cathartic release without losing the intimate performance character. Raw room acoustics, intimate close-miked vocal recording, natural live-room presence, warm and detailed hi-fi recording. Small-to-medium acoustic venue ambience, close and personal rather than stadium-sized. Acoustic guitar and cajon only; no full drum kit or oversized rock production."
 };
 
 function showToast(message) {
@@ -101,6 +96,12 @@ async function loadConfig() {
     setTimeout(() => clearInterval(waitForTurnstile), 10000);
   } catch { $("captchaHelp").textContent = "Could not connect to the studio configuration."; }
 }
+function applyProjectIdentity(identity) {
+  const templateId = identity === "White Noise and Whispers" ? "white-noise-acoustic-emo" : "westlake-emo";
+  $("styleTemplate").value = templateId;
+  $("styleCue").value = STYLE_TEMPLATES[templateId];
+}
+$("projectIdentity").addEventListener("change", (event) => applyProjectIdentity(event.target.value));
 $("styleTemplate").addEventListener("change", (event) => {
   const template = STYLE_TEMPLATES[event.target.value];
   if (template !== undefined) $("styleCue").value = template;
@@ -113,7 +114,7 @@ $("generateForm").addEventListener("submit", async (event) => {
   try {
     const turnstileToken = getCaptchaToken("generate");
     setBusy(form, true); showView("loading");
-    const data = await apiRequest("/api/generate", { theme: $("theme").value, genre: $("genre").value, mood: $("mood").value, language: $("language").value, structure: $("structure").value, keywords: $("keywords").value, styleCue: $("styleCue").value, turnstileToken });
+    const data = await apiRequest("/api/generate", { theme: $("theme").value, genre: $("genre").value, mood: $("mood").value, language: $("language").value, structure: $("structure").value, keywords: $("keywords").value, styleCue: $("styleCue").value, projectIdentity: $("projectIdentity").value, turnstileToken });
     renderSong(data);
   } catch (error) { $("errorState").textContent = error.message; showView("error"); }
   finally { setBusy(form, false); resetCaptcha("generate"); }

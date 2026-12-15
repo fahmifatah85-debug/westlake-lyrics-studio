@@ -6,7 +6,9 @@ A public, dark-themed AI lyric-writing studio built for Cloudflare Workers. The 
 
 - Generate original lyrics from a creative brief.
 - Refine a complete existing draft.
-- Westlake Avenue emo / pop-punk / post-hardcore prompt palette.
+- Two distinct songwriting identities: Westlake Avenue and White Noise and Whispers.
+- White Noise and Whispers intimate acoustic emo profile: acoustic guitar, sixteenth-note-swing cajon, close-miked mid-range lead vocal and small-room dynamics.
+- Emo-focused style-cue selectors with a fully editable field for additional genres and influences.
 - Structured output: title, sections, lines and creative notes.
 - Copy lyrics and export a .txt file.
 - Server-side OpenAI API calls; the API key is never sent to the browser.
