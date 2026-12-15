@@ -21,7 +21,8 @@ function validateGenerate(body) {
     mood: { max: 50, fallback: "uplifting" },
     language: { max: 30, fallback: "English" },
     keywords: { max: 300, fallback: "" },
-    styleCue: { max: 700, fallback: "" },
+    styleCue: { max: 1400, fallback: "" },
+    projectIdentity: { max: 40, fallback: "Westlake Avenue" },
     structure: { max: 200, fallback: "Verse-Chorus-Verse-Chorus-Bridge-Chorus" }
   };
   const value = {};
@@ -36,7 +37,9 @@ function validateGenerate(body) {
     value[key] = clean;
   }
   const allowedGenres = new Set(["Emo", "Easycore", "Pop-punk", "Alternative rock", "Post-hardcore"]);
-  if (!allowedGenres.has(value.genre)) return { error: "Choose one of the available Westlake Avenue genres." };
+  if (!allowedGenres.has(value.genre)) return { error: "Choose one of the available genres." };
+  const allowedIdentities = new Set(["Westlake Avenue", "White Noise and Whispers"]);
+  if (!allowedIdentities.has(value.projectIdentity)) return { error: "Choose a valid songwriting identity." };
   value.language = "English";
   return { value };
 }
