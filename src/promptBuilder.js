@@ -149,9 +149,20 @@ ${WESTLAKE_SOUND_PROFILE}
 ${OUTPUT_FORMAT}
 `;
 
-export function buildLyricsPrompt({ theme, genre, mood, structure, language, keywords = "", styleCue = "" }) {
+const PROJECT_IDENTITIES = {
+  "Westlake Avenue": "WESTLAKE AVENUE PROFILE: Guitar-driven melodic emo, pop-punk, alternative rock and post-hardcore possibilities. Conversational, self-aware and emotionally honest writing; concrete lived details; intimate verses with room for urgency and cathartic release. Do not force one arrangement or emotional resolution onto every song.",
+  "White Noise and Whispers": "WHITE NOISE AND WHISPERS PROFILE: Stripped-back acoustic emo with post-hardcore emotional intensity. The signature arrangement is sparse acoustic guitar with simplified dotted-eighth strumming over acoustic cajon playing a steady sixteenth-note swing. Keep percussion minimal; build from whispered intimacy to raw, strained mid-range lead vocals, with urgent percussive strumming, tense emotional development and cathartic release. Preserve raw room acoustics, intimate close-miked vocal presence, intimate live-recording character and hi-fi detail. Think small-to-medium acoustic studio venue, not stadium. Default instrumentation is acoustic guitar and cajon only; do not add a full drum kit or electric band unless the song brief explicitly asks for it."
+};
+
+export function buildLyricsPrompt({ theme, genre, mood, structure, language, keywords = "", styleCue = "", projectIdentity = "Westlake Avenue" }) {
   const user = `
-Write a complete original Westlake Avenue song from this brief. Use the theme as the subject, but find a fresh and emotionally credible angle rather than paraphrasing it.
+Write a complete original song for the selected creative identity from this brief. Use the theme as the subject, but find a fresh and emotionally credible angle rather than paraphrasing it.
+
+CREATIVE IDENTITY:
+${projectIdentity}
+
+IDENTITY PROFILE:
+${PROJECT_IDENTITIES[projectIdentity] || PROJECT_IDENTITIES["Westlake Avenue"]}
 
 THEME / SUBJECT:
 ${theme}
@@ -183,6 +194,7 @@ CREATIVE REQUIREMENTS:
 - Treat the optional style cue as the user's musical direction for tempo, key, tuning, guitar tone, groove, vocal delivery, instrumentation and arrangement. Apply the details that are supplied; do not invent missing technical settings.
 - Keep the style cue distinct from the genre and mood. It guides the sound and phrasing, while the theme drives the story and lyrics.
 - Respect constraints such as one lead vocal. Do not split the lyric into multiple vocal parts unless explicitly requested.
+- Keep the selected project's identity distinct. A cross-cover or reinterpretation does not change the source song's originating identity.
 - Use artist or song references only as broad, non-imitative descriptors; never copy distinctive lyrics, melodies or exact stylistic signatures.
 - Keywords are optional ingredients, not a checklist. Use only those that fit naturally.
 - Follow the requested structure. Do not add sections or repeat sections in the output.
