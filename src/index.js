@@ -23,6 +23,16 @@ function validateGenerate(body) {
     keywords: { max: 300, fallback: "" },
     styleCue: { max: 1400, fallback: "" },
     projectIdentity: { max: 40, fallback: "Westlake Avenue" },
+    scene: { max: 500, fallback: "" },
+    props: { max: 300, fallback: "" },
+    narrative: { max: 500, fallback: "" },
+    syllablePattern: { max: 120, fallback: "" },
+    stressPattern: { max: 160, fallback: "" },
+    rhymePlan: { max: 180, fallback: "" },
+    phonetics: { max: 220, fallback: "" },
+    vocalArchitecture: { max: 20, fallback: "single" },
+    vocalRoles: { max: 500, fallback: "" },
+    blacklist: { max: 500, fallback: "shadows, echo, ashes, shattered, silence, ghost, drowning, chains, bleed, scar, whisper, void" },
     structure: { max: 200, fallback: "Verse-Chorus-Verse-Chorus-Bridge-Chorus" }
   };
   const value = {};
@@ -40,6 +50,7 @@ function validateGenerate(body) {
   if (!allowedGenres.has(value.genre)) return { error: "Choose one of the available genres." };
   const allowedIdentities = new Set(["Westlake Avenue", "White Noise and Whispers"]);
   if (!allowedIdentities.has(value.projectIdentity)) return { error: "Choose a valid songwriting identity." };
+  if (!["single", "dual", "triple"].includes(value.vocalArchitecture)) return { error: "Choose a valid vocal architecture." };
   value.language = "English";
   return { value };
 }
