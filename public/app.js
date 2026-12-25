@@ -114,7 +114,16 @@ $("generateForm").addEventListener("submit", async (event) => {
   try {
     const turnstileToken = getCaptchaToken("generate");
     setBusy(form, true); showView("loading");
-    const data = await apiRequest("/api/generate", { theme: $("theme").value, genre: $("genre").value, mood: $("mood").value, language: $("language").value, structure: $("structure").value, keywords: $("keywords").value, styleCue: $("styleCue").value, projectIdentity: $("projectIdentity").value, turnstileToken });
+    const data = await apiRequest("/api/generate", {
+      theme: $("theme").value, genre: $("genre").value, mood: $("mood").value,
+      language: $("language").value, structure: $("structure").value, keywords: $("keywords").value,
+      styleCue: $("styleCue").value, projectIdentity: $("projectIdentity").value,
+      scene: $("scene").value, props: $("props").value, narrative: $("narrative").value,
+      syllablePattern: $("syllablePattern").value, stressPattern: $("stressPattern").value,
+      rhymePlan: $("rhymePlan").value, phonetics: $("phonetics").value,
+      vocalArchitecture: $("vocalArchitecture").value, vocalRoles: $("vocalRoles").value,
+      blacklist: $("blacklist").value, turnstileToken
+    });
     renderSong(data);
   } catch (error) { $("errorState").textContent = error.message; showView("error"); }
   finally { setBusy(form, false); resetCaptcha("generate"); }
@@ -148,7 +157,7 @@ $("downloadBtn").addEventListener("click", () => {
 $("sendToRefineBtn").addEventListener("click", () => {
   if (!currentSong) return;
   $("sourceLyrics").value = songAsText(currentSong);
-  $("instruction").value = "Tighten the phrasing and syllable consistency. Strengthen the emotional payoff without losing the strongest lines.";
+  $("instruction").value = "PASS 2: Audit syllable counts and stress against the intended cadence; improve internal/slant rhyme and phonetic singability. Preserve concrete imagery and the song identity. Do not introduce cliché blacklist terms.";
   switchMode("refine");
   document.querySelector(".control-panel").scrollIntoView({ behavior: "smooth", block: "start" });
 });
