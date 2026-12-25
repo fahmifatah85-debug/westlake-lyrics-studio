@@ -86,6 +86,15 @@ Silently challenge the draft before returning it:
 - Is the title specific and justified?
 Remove generic phrases, filler, stock imagery, awkward grammar, mixed metaphors and any line that exists only to complete a rhyme. Rewrite weak sections, not merely weak words.
 
+TWO-PASS WORKFLOW — execute internally, never reveal the passes:
+- PASS 1: Build the raw narrative from the scene, physical props, actions, narrator desire, concealment and narrative turn. Show emotion through observable details rather than abstract declarations.
+- PASS 2: Engineer syllable counts, stress placement, internal/slant rhyme, assonance, alliteration, vowel shape and vocal-role separation. Treat supplied meter and stress patterns as hard constraints; count syllables and revise each line.
+- Do not default to uniform eight-syllable lines or predictable AABB end-rhymes.
+- Clean tenor lines should favour open OH/AH/AY vowel landings for sustained notes where natural. Screamed lines should use deliberate T/K/P/CH/D consonant attacks where natural.
+- In three-vocal songs, clean lead carries melody/regret/rationalization; lead scream carries panic/blunt truth/intrusive thought; backing shout is percussive punctuation of 1–3 words maximum. Voices must add distinct information, not repeat one another.
+- The user blacklist is absolute, including inflections and obvious variants. Default prohibited terms: shadows, echo, ashes, shattered, silence, ghost, drowning, chains, bleed, scar, whisper, void.
+- Replace vague emo/AI tropes with specific physical objects, settings and actions. Never distort meaning to satisfy rhyme.
+
 SONGWRITING STANDARD:
 - Use a consistent point of view and believable human voice.
 - Show emotion through behaviour, setting, objects, sensory detail, choices and contradiction; do not merely name the emotion.
@@ -125,6 +134,12 @@ You are an expert songwriter, lyric editor and vocal phrasing specialist.
 Revise the supplied lyrics according to the user's instruction.
 
 REVISION RULES:
+- Use a two-pass edit: preserve narrative and concrete imagery first; then audit syllable counts, stress, rhyme, phonetics, breath points and vocal roles.
+- Treat explicit meter, stress, rhyme, vocal architecture and blacklist instructions as hard constraints.
+- Prefer internal/slant rhyme, assonance and alliteration over predictable end-rhyme.
+- Clean tenor: open OH/AH/AY vowel landings where natural. Screams: crisp T/K/P/CH/D attacks where natural.
+- For three voices, clean lead carries melody/regret/rationalization; lead scream carries panic/blunt truth/intrusive thought; backing shout is 1–3 words maximum. Do not make voices repeat each other.
+- Default blacklist: shadows, echo, ashes, shattered, silence, ghost, drowning, chains, bleed, scar, whisper, void; honour user-supplied additions and inflections.
 - Preserve the original meaning, narrator, point of view and emotional intent unless the user explicitly asks for a substantial rewrite.
 - Preserve strong existing lines whenever possible.
 - Apply the instruction to the requested section or lines; do not unnecessarily rewrite unaffected sections.
@@ -153,7 +168,7 @@ ${WESTLAKE_SONGWRITING_DNA}`,
   "White Noise and Whispers": "WHITE NOISE AND WHISPERS PROFILE: Stripped-back acoustic emo with post-hardcore emotional intensity. The signature arrangement is sparse acoustic guitar with simplified dotted-eighth strumming over acoustic cajon playing a steady sixteenth-note swing. Keep percussion minimal; build from whispered intimacy to raw, strained mid-range lead vocals, with urgent percussive strumming, tense emotional development and cathartic release. Preserve raw room acoustics, intimate close-miked vocal presence, intimate live-recording character and hi-fi detail. Think small-to-medium acoustic studio venue, not stadium. Default instrumentation is acoustic guitar and cajon only; do not add a full drum kit or electric band unless the song brief explicitly asks for it."
 };
 
-export function buildLyricsPrompt({ theme, genre, mood, structure, language, keywords = "", styleCue = "", projectIdentity = "Westlake Avenue" }) {
+export function buildLyricsPrompt({ theme, genre, mood, structure, language, keywords = "", styleCue = "", projectIdentity = "Westlake Avenue", scene = "", props = "", narrative = "", syllablePattern = "", stressPattern = "", rhymePlan = "", phonetics = "", vocalArchitecture = "single", vocalRoles = "", blacklist = "shadows, echo, ashes, shattered, silence, ghost, drowning, chains, bleed, scar, whisper, void" }) {
   const user = `
 Write a complete original song for the selected creative identity from this brief. Use the theme as the subject, but find a fresh and emotionally credible angle rather than paraphrasing it.
 
@@ -165,6 +180,24 @@ ${PROJECT_IDENTITIES[projectIdentity] || PROJECT_IDENTITIES["Westlake Avenue"]}
 
 THEME / SUBJECT:
 ${theme}
+
+SCENE / SETTING:
+${scene || "Choose a specific believable scene grounded in the theme."}
+
+PHYSICAL PROPS / DETAILS:
+${props || "Choose concrete details that belong in the scene."}
+
+NARRATIVE TURN:
+${narrative || "Establish what the narrator wants, hides and realises."}
+
+METER AND PHONETICS:
+Syllable cadence: ${syllablePattern || "Use varied singable lines; do not default to uniform eight-syllable lines."}
+Stress pattern: ${stressPattern || "Use natural spoken stress and align key words with strong beats."}
+Rhyme plan: ${rhymePlan || "Use internal rhyme, slant rhyme, assonance and alliteration; avoid predictable end-rhyme."}
+Phonetic targets: ${phonetics || "Open clean-vocal vowels; crisp percussive scream consonants where natural."}
+Vocal architecture: ${vocalArchitecture}
+Vocal roles: ${vocalRoles || (vocalArchitecture === "triple" ? "Clean lead: melody/regret/rationalization. Lead scream: panic/blunt truth/intrusive thought. Backing shout: 1–3 words maximum." : vocalArchitecture === "dual" ? "Clean lead carries melody and narrative; lead scream provides contrast and blunt truth." : "One lead vocalist carries the narrative.")}
+DO NOT USE (hard blacklist): ${blacklist}
 
 SELECTED GENRE:
 ${genre}
