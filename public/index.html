@@ -29,7 +29,7 @@
     <section class="studio-grid">
       <aside class="control-panel panel">
         <div class="panel-heading">
-          <div><span class="eyebrow">THE BRIEF</span><h2>Start with a feeling.</h2></div>
+          <div><span class="eyebrow">THE BRIEF</span><h2>Start with a scene.</h2></div>
           <span class="step-count">01 — 02</span>
         </div>
         <div class="mode-tabs" role="tablist" aria-label="Studio mode">
@@ -42,6 +42,48 @@
             <textarea id="theme" maxlength="200" rows="3" placeholder="What is this song really about?" required>Trying to reconnect after disappearing from everyone</textarea>
             <small class="hint">The central idea, memory or conflict.</small>
           </label>
+          <div class="workflow-divider"><span>PASS 1 / RAW NARRATIVE</span><small>Build the scene before writing the lyric.</small></div>
+          <label class="field"><span>SCENE / SETTING</span>
+            <textarea id="scene" maxlength="500" rows="2" placeholder="2:14 AM, parked car, rain on the windshield..."></textarea>
+            <small class="hint">Give the narrator a place, a moment and something physically happening.</small>
+          </label>
+          <label class="field"><span>PHYSICAL PROPS / DETAILS</span>
+            <input id="props" maxlength="300" placeholder="Receipts on dashboard, cracked phone, fluorescent light">
+          </label>
+          <label class="field"><span>NARRATIVE TURN</span>
+            <textarea id="narrative" maxlength="500" rows="2" placeholder="What does the narrator want, hide, realise or decide?"></textarea>
+          </label>
+          <div class="workflow-divider"><span>PASS 2 / METER & VOCAL ENGINEERING</span><small>Set measurable constraints. Leave blank to let the songwriter choose.</small></div>
+          <div class="field-row">
+            <label class="field"><span>SYLLABLE CADENCE</span>
+              <input id="syllablePattern" maxlength="120" placeholder="Verse: 7-7-8-7; Chorus: 8-8-9-8">
+            </label>
+            <label class="field"><span>STRESS PATTERN</span>
+              <input id="stressPattern" maxlength="160" placeholder="Strong-weak-strong-weak; mark pickups">
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>RHYME / SOUND DEVICES</span>
+              <input id="rhymePlan" maxlength="180" placeholder="ABCB, slant rhyme, internal rhyme, assonance">
+            </label>
+            <label class="field"><span>PHONETIC TARGETS</span>
+              <input id="phonetics" maxlength="220" placeholder="Clean: OH/AH/AY; screams: T/K/P/CH/D">
+            </label>
+          </div>
+          <label class="field"><span>VOCAL ARCHITECTURE</span>
+            <select id="vocalArchitecture">
+              <option value="single">Single lead vocal</option>
+              <option value="dual">Two vocals — clean lead + lead scream</option>
+              <option value="triple">Three vocals — clean lead + lead scream + backing shout</option>
+            </select>
+          </label>
+          <label class="field"><span>VOCAL ROLE INSTRUCTIONS</span>
+            <textarea id="vocalRoles" maxlength="500" rows="3" placeholder="Clean: melody / regret. Scream: panic / blunt truth. Backing shout: 1–3 word punctuation."></textarea>
+          </label>
+          <label class="field"><span>DO NOT USE / CLICHÉ BLACKLIST</span>
+            <textarea id="blacklist" maxlength="500" rows="2">shadows, echo, ashes, shattered, silence, ghost, drowning, chains, bleed, scar, whisper, void</textarea>
+          </label>
+          <div class="workflow-divider"><span>PROJECT & SOUND</span><small>Keep identity and arrangement choices separate from lyric mechanics.</small></div>
           <div class="field-row">
             <label class="field"><span>GENRE</span>
               <select id="genre">
@@ -92,7 +134,7 @@
           </label>
           <label class="field">
             <span>KEYWORDS <small>OPTIONAL</small></span>
-            <input id="keywords" maxlength="300" placeholder="missed calls, hallway light, static">
+            <input id="keywords" maxlength="300" placeholder="missed calls, receipts, a humming ceiling fan">
           </label>
           <div class="captcha-wrap">
             <div id="turnstile" class="cf-turnstile" aria-label="Human verification"></div>
