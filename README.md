@@ -76,3 +76,15 @@ Refinement fields: lyrics (required, up to 12,000 characters), instruction (requ
 - package.json
 - wrangler.toml
 - README.md
+
+
+## Constraint-led songwriting workflow
+
+The generator uses a two-pass songwriting method:
+
+1. **Pass 1 — Raw narrative:** establish a specific scene, physical props, narrator objective and narrative turn before drafting lyrics.
+2. **Pass 2 — Meter and vocal engineering:** apply syllable cadence, stress pattern, internal/slant rhyme, assonance, alliteration, vowel targets and vocal-role assignments.
+
+The generation form exposes fields for scene, props, narrative turn, syllable cadence, stress, rhyme/sound plan, phonetic targets, vocal architecture, vocal roles and a hard "Do Not Use" blacklist. The default blacklist is: shadows, echo, ashes, shattered, silence, ghost, drowning, chains, bleed, scar, whisper and void.
+
+Three-vocal architecture separates the clean lead (melody/regret/rationalization), lead scream (panic/blunt truth/intrusive thought) and backing shout (1–3 word percussive punctuation). The two project identities remain distinct. Refinement also applies the meter, phonetic and blacklist audit.

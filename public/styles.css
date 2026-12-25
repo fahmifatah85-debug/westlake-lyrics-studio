@@ -10,3 +10,9 @@
 .output-footer{margin-top:auto;padding-top:17px;border-top:1px solid #302d36;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:1.2px;color:#66636e}.bottom-note{padding:60px 0 70px;text-align:center}.bottom-note p{font:clamp(22px,3vw,34px) Georgia,serif;color:#d7d0d0;margin:13px 0}.bottom-note em{color:var(--accent);font-style:italic}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#e0b3ac;color:#1a1517;padding:11px 16px;border-radius:3px;font:10px var(--mono);letter-spacing:.7px;opacity:0;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.studio-grid{grid-template-columns:1fr}.output-panel{min-height:580px}.hero{padding-top:58px}.control-panel,.output-panel{padding:23px}}
 @media(max-width:560px){.topbar{height:64px;padding:0 20px}.top-meta{font-size:8px;letter-spacing:.7px}.brand-copy strong{font-size:9px;letter-spacing:1.3px}.brand-copy small{font-size:7px}.shell{padding:0 16px}.hero{padding:49px 0 37px}.hero h1{font-size:48px}.hero-copy{font-size:13px}.control-panel,.output-panel{padding:20px 17px}.field-row{grid-template-columns:1fr}.output-panel{min-height:550px}.output-top h2{font-size:23px}.output-index{font-size:8px}.output-footer{font-size:7px}.song-result{margin-top:25px}.lyric-section p{font-size:14px}.bottom-note{padding:45px 0}.top-meta .top-divider{display:none}}
+/* Two-pass songwriting workflow */
+.workflow-divider{display:flex;flex-direction:column;gap:5px;padding:13px 0 2px;border-top:1px solid #39343d;margin-top:2px}
+.workflow-divider span{font:10px var(--mono);letter-spacing:1.4px;color:var(--accent)}
+.workflow-divider small{font:10px/1.5 var(--sans);color:#77747e}
+#vocalRoles{min-height:78px}
+@media(max-width:560px){.workflow-divider{padding-top:11px}}
